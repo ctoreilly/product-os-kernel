@@ -1,6 +1,6 @@
 # Run brief: suggested pars weekly review
 
-A worked example for the fictional company in `${CLAUDE_PLUGIN_ROOT}/examples/tallyfold/`. Tallyfold sells inventory and ordering software to restaurants, and suggested pars recalculate each item's par every week from sales, recipe usage and the 86 log.
+A worked example for the fictional company in the plugin's `examples/tallyfold/`. Tallyfold sells inventory and ordering software to restaurants, and suggested pars recalculate each item's par every week from sales, recipe usage and the 86 log.
 
 Design how a kitchen manager reviews the week's suggested par changes for one order guide, accepts most of them and overrides the few that are wrong, across all three phases, so the review that ships simple in phase 1 is still simple in phase 3 after reasons, holds and group rules have been added. The design lead has already proposed one answer. This run produces a different one that still fits the platform.
 

@@ -4,7 +4,7 @@ The design corrections that apply to every design, each as a rule with the case 
 
 Newest first. Each entry: date, who raised it and what they said, the rule, the pass that owns it, the case.
 
-F1 to F5 ship with the module. They are the mistakes this pipeline was built to stop, so the pass files cite them by number. Their cases are invented, set in the fictional company the plugin's examples use, and they carry no date. Keep them, reword them, or replace their cases with your own as your runs produce better ones; a pass that cites F1, F2 or F5 needs a rule under that number.
+F1 to F5 ship with the module. They are the mistakes this pipeline was built to stop, so the pass files cite them by number. Their cases are invented, set in the fictional company the plugin's examples use, and they carry no date. Keep them, reword them, or replace their cases with your own as your runs produce better ones; pass 1 cites F5 and pass 3 cites F1, so keep a rule under each of those numbers.
 
 ---
 

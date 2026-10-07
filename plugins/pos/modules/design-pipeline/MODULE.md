@@ -2,18 +2,21 @@
 name: design-pipeline
 version: 0.1.0
 description: Takes a feature from a PRD to engineering-ready screens of your product through a brief, three design passes, two independent reviews and four owner gates.
+entry_skill: design-pipeline
 needs:
   context:
     - Context/company/overview.md
     - Context/customers/personas.md
     - Context/product/glossary.md
-    - Context/help-center/help-center.md
+    - path: Context/help-center/help-center.md
+      optional: true
+      fallback: "The brief writer uses Context/product/platform-overview.md instead and says the help was not available."
   integrations: []
   config: []
   tools:
     - name: Google Chrome, for headless renders of each screen
-      check: "test -x '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'"
-      meet: "install Google Chrome in /Applications (the passes call its binary directly)"
+      check: "test -x '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' || command -v google-chrome >/dev/null 2>&1 || command -v chromium >/dev/null 2>&1 || command -v chromium-browser >/dev/null 2>&1"
+      meet: "on macOS, install Google Chrome in /Applications; on Linux, install google-chrome or chromium so it is on your PATH"
     - name: The GitHub CLI, signed in, for read-only access to your product's code
       check: "gh auth status >/dev/null 2>&1"
       meet: "install gh (brew install gh) and run gh auth login with read access to your product's repositories"
@@ -77,13 +80,13 @@ The method runs from the plugin. Your repo gets `Operations/design-pipeline/` wi
 
 Install it with `/pos:add-module design-pipeline`. Then, before the first run, fill `system/` in the order `Operations/design-pipeline/system/CLAUDE.md` gives; the tokens and the component inventory matter most. Ask Claude to fill them, for example "fill the design pipeline's tokens from `<path to your theme file>`".
 
-To start a run, put the inputs where Claude can read them and ask, from the repo root:
+To start a run, put the inputs where Claude can read them and run, from the repo root:
 
 ```
-Run the design pipeline on <feature>, with these inputs: <paths>
+/pos:design-pipeline <feature>
 ```
 
-Claude reads `${CLAUDE_PLUGIN_ROOT}/modules/design-pipeline/pipeline.md`, makes the run folder, and runs each stage as a fresh agent. It stops at each gate and waits for your answer. To pick up a stopped run, ask Claude to continue the run in `runs/<folder>`; the run's `STATE.md` says where it stopped.
+Claude asks for the inputs if you have not named them, reads `pipeline.md` beside this file, makes the run folder, and runs each stage as a fresh agent. It stops at each gate and waits for your answer. To pick up a stopped run, run `/pos:design-pipeline runs/<folder>`; the run's `STATE.md` says where it stopped.
 
 `examples/BRIEF-suggested-pars-review.md`, beside this file, is a worked brief for the fictional company in the plugin's `examples/`.
 
@@ -97,7 +100,7 @@ A finished run leaves, in its folder: an approved `BRIEF.md`; `pass1/DIRECTION.h
 
 ## Things to know
 
-- The headless renders call the macOS Chrome binary directly, so the passes run on macOS as written.
+- The headless renders call Chrome's binary directly: the macOS app in `/Applications`, or `google-chrome`, `chromium` or `chromium-browser` on Linux.
 - Passes 1 and 3 read your product's code with read-only `gh` calls through `system/library/SOURCES.md`, and the Figma reads go through the Figma tools when you have them connected. Neither writes anywhere.
 - The team `FEEDBACK.md` ships with five rules, F1 to F5, whose cases are invented. The pass files cite them by number, so reword them freely but keep the numbers. New team rules arrive by pull request, as `pipeline.md` describes.
 - `system/` is for your product's own interface. Your marketing design system stays in `Design/`, and the passes never read it for a product screen.

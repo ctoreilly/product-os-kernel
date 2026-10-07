@@ -7,7 +7,7 @@ argument-hint: "[module name]"
 
 # Add a module
 
-Work from the repo root (`$CLAUDE_PROJECT_DIR`). Modules live in the plugin at `${CLAUDE_PLUGIN_ROOT}/modules/<name>/`, and each one's `MODULE.md` opens with YAML frontmatter in the shape `${CLAUDE_PLUGIN_ROOT}/modules/README.md` defines: `name`, `version`, `description`, `needs`, `installs`, `config`, and optionally `owner_gates`. Read the frontmatter directly; it sits between the first two `---` lines.
+Work from the repo root (`$CLAUDE_PROJECT_DIR`). Modules live in the plugin at `${CLAUDE_PLUGIN_ROOT}/modules/<name>/`, and each one's `MODULE.md` opens with YAML frontmatter in the shape `${CLAUDE_PLUGIN_ROOT}/modules/README.md` defines: `name`, `version`, `description`, `needs`, `installs`, `config`, and optionally `entry_skill` and `owner_gates`. Read the frontmatter directly; it sits between the first two `---` lines.
 
 If the owner has not used git before (`answers.git_experience` in `.pos/setup-state.json`), say what each git command does in one plain sentence before running it.
 
@@ -19,7 +19,7 @@ Read the installed list from `pos.config.json`:
 jq -r '.modules[]? | if type == "object" then "\(.name) \(.version)" else "\(.) unknown" end' pos.config.json
 ```
 
-An entry that is a bare string was added by hand or before this skill existed; treat it as installed at an unknown version. The install record is `.pos/modules.json`:
+An entry that is a bare string was added by hand or before this skill existed; treat it as installed at an unknown version, and show it as `installed (version unknown)` wherever a version would go. Offer to record the plugin's current version for it: if the owner says the installed files are that version, replace the bare string with `{"name": "<name>", "version": "<version>"}` using the jq in step 4; otherwise leave it, and a later run treats it as an update. The install record is `.pos/modules.json`:
 
 ```json
 {
@@ -49,8 +49,8 @@ List every `${CLAUDE_PLUGIN_ROOT}/modules/*/MODULE.md` as one table, then stop:
 |---|---|---|---|
 | call-sync | Pulls call transcripts from Fathom or Gong into your local data store, outside the repo. | Python 3.9 or later; a Fathom or Gong credential; `data_store` set | 0.1.0 |
 
-- **Needs** names each item under `needs.tools`, `needs.integrations`, `needs.context`, and `needs.config`, in plain words. Do not run the checks here.
-- **Installed** is the installed version, `no`, or `0.1.0, 0.2.0 available` when the plugin's version is newer.
+- **Needs** names each item under `needs.tools`, `needs.integrations`, `needs.context`, and `needs.config`, in plain words, with `(optional)` after an optional one. Do not run the checks here.
+- **Installed** is the installed version, `no`, `installed (version unknown)` for a bare name, or `0.1.0, 0.2.0 available` when the plugin's version is newer.
 
 Close with one line: run `/pos:add-module <name>` to install one, or to update one marked as having a newer version.
 
@@ -60,13 +60,15 @@ If no `${CLAUDE_PLUGIN_ROOT}/modules/<name>/MODULE.md` exists, list the module n
 
 ### 1. Check its needs
 
-Run each check from the repo root and report one line per need, `met` or `not met`:
+Run each check from the repo root and report one line per need, `met` or `not met`. A need is an item in one of the four lists; a context or config item is either a plain string or an object with `path` or `key`, and any item may carry `optional: true` and a `fallback` sentence.
 
 - `needs.tools` and `needs.integrations`: run the item's `check` with Bash. Exit 0 is met. For one not met, give its `meet` line.
-- `needs.context`: the file exists and none of its first five lines starts with `> Template.`. For one not met, the fix is `/pos:setup 3`.
+- `needs.context`: met only when the file exists and is not at template status, meaning none of its first five lines starts with `> Template.`. A file that exists but is still the template is `not met (still the template)`. For one not met, the fix is `/pos:setup 3`.
 - `needs.config`: the key is set and not empty, `jq -e '<path> | if type == "array" or type == "string" then length > 0 else . != null end' pos.config.json`. For one not met, say which setup step or answer sets it.
 
-Never ask for a credential in the chat. If a need is not met, ask whether to install now and meet it before the first run, or stop here.
+An optional need that is not met is a note, not a blocker: report it as `not met (optional)` with its `fallback` sentence, and do not count it when deciding whether to ask the question below.
+
+Never ask for a credential in the chat. If a required need is not met, ask whether to install now and meet it before the first run, or stop here.
 
 ### 2. Copy its files
 
@@ -119,18 +121,18 @@ Write its entry in `.pos/modules.json`, creating the file as `{"modules": {}}` i
 End with:
 
 - what was installed, as a list of paths, or "nothing copied; it runs from the plugin"
-- any need still not met, with its `meet` line
+- any required need still not met, with its `meet` line, and any optional need not met, as a note with its `fallback`
 - each `owner_gates` item, as a decision the owner will make during a run
-- how to run it, from the module's "How to run it" section, with `${CLAUDE_PLUGIN_ROOT}` resolved to the real path
+- how to run it, from the module's "How to run it" section, with `${CLAUDE_PLUGIN_ROOT}` resolved to the real path; when the manifest names an `entry_skill`, lead with it: run `/pos:<entry_skill>`
 - how to tell it worked, from the module's "How to tell it worked" section
 
-Offer a first run over a short window when every need is met. Say that the changed files are not yet committed: `git status` lists them, and a commit saves them after the customer-data guard checks it.
+Offer a first run when every required need is met, over a short window for a module that pulls data; for a module with an `entry_skill`, the first run is that skill. Say that the changed files are not yet committed: `git status` lists them, and a commit saves them after the customer-data guard checks it.
 
 ## Updating an installed module
 
 Use this when the plugin's version is newer than the installed one, or the installed version is unknown. `/pos:upgrade` uses these same steps.
 
-1. Recheck needs, as in step 1. A new need is called out as new.
+1. Recheck needs, as in step 1. A new need is called out as new, and a need that has become optional or required says so.
 2. Read the module's entry in `.pos/modules.json`. If it has none, there is no record of what was copied, so treat every existing `to` file as edited by the owner.
 3. For each file in the new `installs`:
    - **Not in the record.** Install it as in step 2.

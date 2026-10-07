@@ -11,5 +11,5 @@ Paths in every file resolve from this folder, except `Context/` and `Design/`, w
 
 ## Load for
 
-- Running a feature: the pipeline's `pipeline.md` in the plugin, at `${CLAUDE_PLUGIN_ROOT}/modules/design-pipeline/pipeline.md`. Ask Claude to run the design pipeline and it resolves the path.
+- Running a feature: `/pos:design-pipeline <feature>`, or `/pos:design-pipeline runs/<folder>` to continue a run. The skill reads the pipeline's `pipeline.md` from the plugin and gives each stage's agent the path of its method file.
 - Building or reviewing a mockup outside the pipeline: `system/CLAUDE.md`.

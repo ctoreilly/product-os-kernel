@@ -49,7 +49,7 @@ A reviewer can answer yes to each of these from `BRIEF.md` and `inputs/` alone:
 - Is the problem stated in the user's terms, with evidence from an input or a help article?
 - Is the authority named, and is there a production screenshot of every screen the feature touches today, or a note that it is new?
 - Could a reviewer check the test against pass 1's files without asking what it means?
-- Are the code and Figma locations named?
+- Are the code and Figma locations named? When `system/library/SOURCES.md` or `system/reference/SCREENS.md` is still an unfilled sample, a location the inputs do not give may instead be listed under "Open for the run owner", so the brief can finish.
 - Are the required states, widths and out-of-bounds list specific enough that pass 1 would not have to guess?
 - Is every open question one only the run owner can answer, and does it say which section it blocks?
 

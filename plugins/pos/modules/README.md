@@ -11,8 +11,13 @@ A module is an optional piece of the system that a user installs on request, wit
 name: call-sync                # the folder name under modules/
 version: 0.1.0                 # semver; bump it whenever installs, config, or behaviour change
 description: One line saying what the module does for the user.
+entry_skill: <skill name>      # optional: the plugin skill that runs the module, invoked as /pos:<entry_skill>
 needs:
-  context: []                  # Context files that must be past template status, as repo paths
+  context:                     # Context files that must be past template status, as repo paths
+    - Context/company/overview.md
+    - path: Context/help-center/help-center.md   # the object form, for an optional need
+      optional: true
+      fallback: "One sentence saying what the module does without it."
   integrations:                # outside services; each says how to check it and how to meet it
     - name: A Fathom or Gong API credential
       check: "<shell command that exits 0 when the need is met>"
@@ -33,6 +38,10 @@ owner_gates:                   # optional: decisions the owner makes during a ru
   - The owner approves the brief before any screen is drawn.
 ---
 ```
+
+Any need, under any of the four keys, can be marked `optional: true` with a `fallback` sentence saying what the module does without it. A context or config need written as a plain string is required; to mark one optional, write it as an object with `path` (context) or `key` (config) beside `optional` and `fallback`. A tool or integration takes the two keys alongside `name`, `check` and `meet`. `/pos:add-module` reports an unmet optional need as a note with its fallback, not as a blocker.
+
+A module that runs through a skill names it in `entry_skill`, and the skill ships in this plugin at `skills/<entry_skill>/SKILL.md`. Files a module installs, and every method file it reads from the plugin, are ordinary files, where `${CLAUDE_PLUGIN_ROOT}` is never substituted; only a skill's `SKILL.md` can use it, so the entry skill is where plugin paths are resolved and handed to agents.
 
 Rules that hold for every module:
 

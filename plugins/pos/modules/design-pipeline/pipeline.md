@@ -6,7 +6,7 @@ The run owner is whoever hands over the inputs and starts the run. Anyone on the
 
 ## Where the files are
 
-The method is in the plugin, at `${CLAUDE_PLUGIN_ROOT}/modules/design-pipeline/`: this file, `brief-writer.md`, `pass-1-designer.md`, `pass-2-platform.md`, `pass-3-components.md`, `review-concept.md`, and the worked brief in `examples/`. Give each agent the absolute path of its pass file.
+The method is in the plugin. `brief-writer.md`, `pass-1-designer.md`, `pass-2-platform.md`, `pass-3-components.md`, `review-concept.md`, and the worked brief in `examples/` sit beside this file. `/pos:design-pipeline` passes their absolute paths in; give each agent the absolute path of its pass file, since an agent cannot resolve a plugin path on its own.
 
 Everything the user owns is in their repo, at `Operations/design-pipeline/`, and every other path in the method files resolves from there, except `Context/` and `Design/`, which sit at the repo root:
 
