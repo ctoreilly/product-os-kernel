@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "product-os",
+  "description": "The Product Operating System: agents, skills, and hooks for running a product function in Claude Code.",
+  "owner": {
+    "name": "Connell O'Reilly",
+    "email": "oreilly.connell@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "pos",
+      "description": "Product OS kernel: product, design, and marketing agents, context and writing skills, the writing-standard hooks, and optional modules. Pairs with the product-os starter repo.",
+      "source": "./plugins/pos",
+      "category": "productivity",
+      "homepage": "https://github.com/ctoreilly/product-os"
+    }
+  ]
+}

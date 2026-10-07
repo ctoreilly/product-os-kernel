@@ -1,0 +1,6 @@
+# Reviewed public false positives, one per line as path:line-substring.
+# The path matches the end of the scanned file's path; the substring must appear in the line.
+# These lines are the em dash checks themselves, which have to name the character.
+plugins/pos/hooks/style-guard.sh:add_hard "Em-dash found
+product-os/.githooks/pre-commit:+ TITLE_WORDS + r'[A-Z][a-z]+ [A-Z][A-Za-z
+product-os/.githooks/pre-commit:TITLE_WORDS + r'\b[A-Z][a-z]+ [A-Z][A-Za-z

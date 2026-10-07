@@ -1,0 +1,13 @@
+{
+  "name": "pos",
+  "version": "0.1.0",
+  "description": "Product OS kernel: product, design, and marketing agents, context and writing skills, the writing-standard hooks, and optional modules. Pairs with the product-os starter repo.",
+  "author": {
+    "name": "Connell O'Reilly",
+    "email": "oreilly.connell@gmail.com"
+  },
+  "homepage": "https://github.com/ctoreilly/product-os",
+  "repository": "https://github.com/ctoreilly/product-os-kernel",
+  "license": "MIT",
+  "keywords": ["product-management", "product-marketing", "design", "operating-system"]
+}

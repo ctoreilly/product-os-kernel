@@ -1,0 +1,21 @@
+{
+  "owner": { "name": "Maren Kettleby", "role": "Head of Product" },
+  "company": { "name": "Tallyfold", "product": "Tallyfold", "internal_email_domains": ["tallyfold.example"] },
+  "data_store": "~/POS-Data",
+  "context_topics": [
+    "Recipes and costing",
+    "Supplier hub",
+    "Group view",
+    "suggested pars",
+    "order guide",
+    "invoice match",
+    "86 log",
+    "WAOL",
+    "Crateworth",
+    "Ordervane",
+    "Tillberry"
+  ],
+  "transcript_sources": ["fathom"],
+  "help_center_url": "https://help.tallyfold.example",
+  "modules": [{ "name": "call-sync", "version": "0.1.0" }]
+}

@@ -1,0 +1,31 @@
+# Product OS kernel
+
+The Claude Code plugin behind the [Product OS starter](https://github.com/ctoreilly/product-os). It holds the parts of the system that run: twelve agents for product, design, and marketing work, ten skills, the writing-standard hooks, and optional modules. Your company's context, templates, and writing standard live in your copy of the starter, so updating this plugin never touches your files.
+
+## Install
+
+You do not need to install this directly. Clone the starter, open it in Claude Code, and accept the `pos` plugin when Claude Code offers it; the starter's `.claude/settings.json` points at this marketplace. Then run `/pos:setup`.
+
+To install by hand:
+
+```
+/plugin marketplace add ctoreilly/product-os-kernel
+/plugin install pos@product-os
+```
+
+Update with `/plugin update pos@product-os`.
+
+## What is in it
+
+- `plugins/pos/agents/`: strategist, prd-writer, prototyper, researcher, frontend-designer, pmm-strategist, competitive-analyst, enablement-writer, and four reviewers (customer, design, engineering, go-to-market).
+- `plugins/pos/skills/`: `org-context`, `call-summary`, `writing-feedback`, `backlog-triage`, `rfp-narrative`, `brand-assets`, and the maintenance skills `setup`, `doctor`, `add-module`, and `upgrade`.
+- `plugins/pos/hooks/`: the per-turn writing card, the write gate and lint, the message gate, the context nudge, and the session check for the local customer-data store. Each reads your repo through `CLAUDE_PROJECT_DIR` and stays silent when the file it needs is absent.
+- `plugins/pos/modules/`: optional additions a user installs on request. `call-sync` pulls Fathom or Gong transcripts into the local data store. `modules/README.md` is the contract a module's `MODULE.md` follows.
+
+## Turning a hook off
+
+Each hook reads a file in your repo, so deleting the file turns the hook off. Delete `System/writing-standard/message-gate-card.md` to stop the check on long chat messages, or `System/writing-standard/writing-guide.md` to stop the write gate and lint.
+
+## Licence
+
+MIT. See `LICENSE`.
