@@ -1,0 +1,51 @@
+{
+  "$meta": {
+    "source": "Sample values. Name your layout sources here, e.g. Figma variables for radius and elevation, measured design files for the rest.",
+    "note": "Where spacing has no variable, the scale below is the documented one and must be hardcoded.",
+    "status": "sample: invented values, replace from your product's source"
+  },
+  "radius": {
+    "sharp": {
+      "value": 0,
+      "figma": []
+    },
+    "default": {
+      "value": 4,
+      "figma": [
+        "Sample/radius"
+      ],
+      "use": "Buttons, inputs, cards, dialogs."
+    },
+    "circle": {
+      "value": 100,
+      "figma": [],
+      "use": "Avatars and pills."
+    }
+  },
+  "spacing": {
+    "tiny": 8,
+    "small": 16,
+    "base": 24,
+    "medium": 32,
+    "large": 48
+  },
+  "elevation": {
+    "01dp": "0 1px 2px 0 #0000001F",
+    "08dp": "0 8px 16px 0 #0000001F"
+  },
+  "control": {
+    "buttonSmall": 32,
+    "buttonMedium": 40
+  },
+  "chrome": {
+    "appBar": 56,
+    "contextBar": 48
+  },
+  "container": {
+    "content": 1200,
+    "gutter": 32
+  },
+  "sidebar": {
+    "nav": 240
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "$meta": {
+    "source": "Sample values. Name your type source here, e.g. the component library's typography file and the Figma type scale.",
+    "note": "Component variant names are Weight/Size, e.g. Bold/S. Line height is absolute px.",
+    "status": "sample: invented values, replace from your product's source"
+  },
+  "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif",
+  "weights": {
+    "regular": 400,
+    "medium": 500,
+    "bold": 700
+  },
+  "steps": {
+    "xs": {
+      "size": 12,
+      "lineHeight": 16,
+      "tracking": 0.2,
+      "figma": "Caption",
+      "variants": [
+        "Regular/XS",
+        "Medium/XS",
+        "Bold/XS"
+      ]
+    },
+    "s": {
+      "size": 14,
+      "lineHeight": 20,
+      "tracking": 0.1,
+      "figma": "Body S",
+      "variants": [
+        "Regular/S",
+        "Medium/S",
+        "Bold/S"
+      ]
+    },
+    "m": {
+      "size": 16,
+      "lineHeight": 24,
+      "tracking": 0.0,
+      "figma": "Body M",
+      "variants": [
+        "Regular/M",
+        "Medium/M",
+        "Bold/M"
+      ]
+    },
+    "l": {
+      "size": 20,
+      "lineHeight": 28,
+      "tracking": 0.0,
+      "figma": "Heading S",
+      "variants": [
+        "Regular/L",
+        "Medium/L",
+        "Bold/L"
+      ]
+    },
+    "xl": {
+      "size": 24,
+      "lineHeight": 32,
+      "tracking": 0.0,
+      "figma": "Heading M",
+      "variants": [
+        "Regular/XL",
+        "Medium/XL",
+        "Bold/XL"
+      ]
+    },
+    "xxl": {
+      "size": 32,
+      "lineHeight": 40,
+      "tracking": 0.0,
+      "figma": "Heading L",
+      "variants": [
+        "Regular/XXL",
+        "Medium/XXL",
+        "Bold/XXL"
+      ]
+    }
+  },
+  "unresolved": {
+    "typography.xs.lineHeight": "Sample entry: inferred from the ramp, not read from Figma. Resolve from a frame that uses 12px type."
+  }
+}

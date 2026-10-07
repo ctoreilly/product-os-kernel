@@ -1,0 +1,89 @@
+{
+  "$meta": {
+    "source": "Sample values. Name your colour source here, e.g. the component library's theme file.",
+    "note": "figma lists the variable and legacy style names that resolve to the same value.",
+    "status": "sample: invented values, replace from your product's source"
+  },
+  "system": {
+    "primary": {
+      "value": "#2B6CB0",
+      "figma": [
+        "Sample/primary"
+      ],
+      "use": "Every primary action. One per view."
+    },
+    "primaryHover": {
+      "value": "#245A93"
+    },
+    "background": {
+      "value": "#F5F6F8",
+      "figma": [
+        "Sample/background"
+      ],
+      "use": "Page ground behind every card and table."
+    },
+    "white": {
+      "value": "#FFFFFF",
+      "use": "Surface. Cards, tables, dialogs."
+    },
+    "textDark": {
+      "value": "#1F2933",
+      "figma": [
+        "Sample/textDark"
+      ],
+      "use": "Default text."
+    },
+    "textLight": {
+      "value": "#52606D",
+      "use": "Secondary text, column headers, metadata."
+    },
+    "dividerLight": {
+      "value": "#D9DEE4",
+      "use": "Every rule and control border. One weight, 1px."
+    },
+    "highlightRow": {
+      "value": "#EEF4FB",
+      "use": "Table row hover."
+    }
+  },
+  "status": {
+    "error": {
+      "value": "#C53030"
+    },
+    "warning": {
+      "value": "#B7791F"
+    },
+    "success": {
+      "value": "#2F855A"
+    }
+  },
+  "pill": {
+    "info": {
+      "main": "#D6E6F7",
+      "contrastText": "#1A3A5C"
+    }
+  },
+  "chart": {
+    "chartOne": {
+      "value": "#2B6CB0"
+    },
+    "chartTwo": {
+      "value": "#DD6B20"
+    },
+    "chartThree": {
+      "value": "#38A169"
+    }
+  },
+  "overlay": {
+    "overlayDark": {
+      "value": "#00000099",
+      "use": "Scrim behind dialogs."
+    }
+  },
+  "deprecated": {
+    "$note": "Present in code only so old screens keep building. Never use in a mockup.",
+    "legacyBlue": {
+      "value": "#3182CE"
+    }
+  }
+}
