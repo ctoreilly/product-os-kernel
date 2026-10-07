@@ -18,7 +18,7 @@ Update with `/plugin update pos@product-os`.
 ## What is in it
 
 - `plugins/pos/agents/`: strategist, prd-writer, prototyper, researcher, frontend-designer, pmm-strategist, competitive-analyst, enablement-writer, and four reviewers (customer, design, engineering, go-to-market).
-- `plugins/pos/skills/`: `org-context`, `call-summary`, `writing-feedback`, `backlog-triage`, `rfp-narrative`, `brand-assets`, and the maintenance skills `setup`, `doctor`, `add-module`, and `upgrade`.
+- `plugins/pos/skills/`: `org-context`, `call-summary`, `writing-feedback`, `backlog-triage`, `rfp-narrative`, `brand-assets`, and the maintenance skills `setup`, `doctor`, `add-module`, and `upgrade`, plus `call-sync` and `design-pipeline`, which run their modules once installed.
 - `plugins/pos/hooks/`: the per-turn writing card, the write gate and lint, the message gate, the context nudge, and the session check for the local customer-data store. Each reads your repo through `CLAUDE_PROJECT_DIR` and stays silent when the file it needs is absent.
 - `plugins/pos/modules/`: optional additions a user installs on request. `call-sync` pulls Fathom or Gong transcripts into the local data store. `design-pipeline` takes a feature from a PRD to engineering-ready screens of your product, through a brief, three design passes, two independent reviews, and four owner gates. `modules/README.md` is the contract a module's `MODULE.md` follows.
 
