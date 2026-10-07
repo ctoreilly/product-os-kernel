@@ -15,6 +15,7 @@ needs:
       check: "python3 -c 'import sys; sys.exit(sys.version_info < (3, 9))'"
       meet: "install Python 3.9 or later (macOS: xcode-select --install)"
 installs: []
+entry_skill: call-sync
 config:
   transcript_sources:
     default: []
@@ -53,12 +54,7 @@ Optionally, set `company.internal_email_domains` in `pos.config.json` (for examp
 
 ## How to run it
 
-Install it with `/pos:add-module call-sync`, which adds it to `modules` in `pos.config.json` and asks which tools to list in `transcript_sources`. Then run from your repo root, so the scripts find `pos.config.json`. Ask Claude to run the module and it resolves the plugin path; inside a hook or skill the path is `${CLAUDE_PLUGIN_ROOT}`.
-
-```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/modules/call-sync/fathom/pull_transcripts.py" --from 2026-01-01 --to 2026-01-31
-python3 "${CLAUDE_PLUGIN_ROOT}/modules/call-sync/gong/pull_transcripts.py" --from 2026-01-01 --to 2026-01-31
-```
+Install it with `/pos:add-module call-sync`, which adds it to `modules` in `pos.config.json` and asks which tools to list in `transcript_sources`. Then run it from your repo root with `/pos:call-sync <tool> <from> <to>`, for example `/pos:call-sync fathom 2026-01-01 2026-01-31`. The skill finds the script inside the plugin and runs it with `--external-only` unless you ask for internal meetings too.
 
 Both dates are inclusive. The output file is `<tool>_calls_<from>_to_<to>.json` unless `--output` names another.
 
