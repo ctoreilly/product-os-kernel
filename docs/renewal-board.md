@@ -1,8 +1,8 @@
 # The renewal board
 
-Every week, a scheduled job reads what each customer coming up for renewal has said and done, rates the risk on the customer success team's own scale, and builds a page the team reads on Monday. For each renewal it says what's happening, what you need to know and what to do next, with the customer's own words as the evidence. This page covers why I built it, how it works and what it changed, then how to set up your own.
+Every week, a scheduled job reads what each customer coming up for renewal has said and done, rates the risk on the customer success team's own scale, and builds a page the team reads on Monday. For each renewal it says what's happening, what you need to know and what to do next, with the customer's own words as the evidence. This page covers the problem it solves, how it works and what it changes for the team, then how to set up your own.
 
-The job is one I built and run for a customer success team. The examples are set at Tallyfold, a made-up company that sells inventory and ordering software to independent restaurants, and every customer, person and quote in them is invented.
+The examples are set at Tallyfold, a made-up company that sells inventory and ordering software to independent restaurants, and every customer, person and quote in them is invented.
 
 ## The problem
 
@@ -19,9 +19,9 @@ The job runs on a Mac each weekend, with Claude Code doing the reading. Each run
 5. Build the pages: every renewal in the window, a page per account, and what changed since last week. Check every quote and link, publish, and keep last week's pages to roll back to.
 6. Send a summary of the week's changes.
 
-### Decisions that made it work
+### Decisions that make it work
 
-- **Only the customer's words and actions count.** Something one of our own people said on a call is never a sign, and neither is the CSM's own rating.
+- **Only the customer's words and actions count.** Something one of your own people said on a call is never a sign, and neither is the CSM's own rating.
 - **The CSM's rating sits beside the board's, never inside it.** The board is a check on the team's read, so it has to be formed without it. Where the two disagree is where the renewal conversation should start.
 - **A warning comes down only when the customer says it's fixed.** A closed support ticket isn't enough.
 - **A thin record says so.** A renewal with nothing from the customer on record reads "not enough evidence", never low risk.
@@ -29,7 +29,7 @@ The job runs on a Mac each weekend, with Claude Code doing the reading. Each run
 - **Usage and the contract sit beside the story.** How much the customer used the product last week, whether the contract renews on its own and when notice is due often change what to do next more than any single quote.
 - **Each call is read once, and a story changes only when its evidence does.** The weekly run costs what the week's new calls cost, and a story that reads the same as last week means nothing new happened.
 
-## What changed for the team
+## What it changes for the team
 
 - CSMs start the week with each renewal's issue, context and next step in one place, with the quotes behind them, instead of rebuilding the picture from calls and tickets.
 - Every week shows where the board and the CSM disagree, and the renewal review spends its time there.

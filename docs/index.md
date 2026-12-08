@@ -43,4 +43,4 @@ Each page below shows one thing built on Product OS: what it does, how it works 
 - **[The weekly deal review](deal-review.md).** A weekly job that reads the week's sales calls and keeps a one-page sheet for every open deal, written from what the buyer said. A case study, with a made-up [deal sheet](examples/deal-sheet.md).
 - **[The renewal board](renewal-board.md).** A weekly job that rates every upcoming renewal from what the customer said and did, and builds the page customer success reads on Monday. A case study, with a made-up [renewal board page](examples/renewal-board.html).
 
-The two case studies are processes I run with my own team. They don't ship as code, because each is built around one team's own method, which yours won't match. Each ends with the steps to build your own from the parts that do ship.
+The two case studies don't ship as code, because each is built around one team's own method, which yours won't match. Each ends with the steps to build your own from the parts that do ship.

@@ -1,8 +1,8 @@
 # The weekly deal review
 
-Once a week, a scheduled job reads every sales call the week brought and keeps a one-page sheet for each open deal, written from what the buyer said on those calls. This page covers why I built it, how it works and what it changed, then how to set up your own.
+Once a week, a scheduled job reads every sales call the week brought and keeps a one-page sheet for each open deal, written from what the buyer said on those calls. This page covers the problem it solves, how it works and what it changes for a sales team, then how to set up your own.
 
-The job is one I built and run for a sales team. The examples are set at Tallyfold, a made-up company that sells inventory and ordering software to independent restaurants, and every deal, person and quote in them is invented.
+The examples are set at Tallyfold, a made-up company that sells inventory and ordering software to independent restaurants, and every deal, person and quote in them is invented.
 
 ## The problem
 
@@ -20,16 +20,16 @@ The job runs on a Mac overnight once a week, with Claude Code doing the reading 
 
 Each sheet says where the deal stands, what's blocking it in the buyer's own words, what the rep should do next and why, which of the method's agreements the buyer has made, and a dated history of what shaped the deal.
 
-### Decisions that made it work
+### Decisions that make it work
 
 - **Score against a written method.** The method lists the things a buyer has to come to agree to before they sign, each phrased as something you'd hear a buyer say. The sheet marks each one open, heard once, or agreed in the buyer's own words, so "is this deal real?" has an answer someone can check.
 - **Every judgement quotes the buyer.** A blocker carries the buyer's words beneath it and the call they came from. When nobody has said something, the sheet leaves it open, and the agent never fills a gap with what the buyer probably meant.
-- **An unknown is a question, not a mark against the deal.** A blank CRM field usually means nobody typed it, not that the deal is weak. Reading blanks as weakness made healthy deals look at risk, so the sheet turns each unknown into something to ask on the next call.
+- **An unknown is a question, not a mark against the deal.** A blank CRM field usually means nobody typed it, not that the deal is weak. Reading blanks as weakness makes healthy deals look at risk, so the sheet turns each unknown into something to ask on the next call.
 - **Only deals with something new get rescored.** A deal with no new call keeps last week's sheet. A quiet week costs little, and a busy deal's sheet is never more than a week old.
 - **The scoring agents can read and write files and nothing else.** They can't reach the network, change the CRM or message anyone. Posting the summary is a separate step that makes no model call.
 - **It runs at night.** Scoring uses a lot of model time, so it runs while nobody is working, and a run that starts too late stops instead of using up the next morning.
 
-## What changed for the team
+## What it changes for the team
 
 - Reps start the week with a current sheet for each of their deals that they didn't have to write, ending in what to do next and why.
 - The review starts from what buyers said. Time goes to the deals with a blocker instead of to a round of status updates.
