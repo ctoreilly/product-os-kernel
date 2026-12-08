@@ -37,7 +37,7 @@ The project guard and the session status line read no file of yours, so each has
 }
 ```
 
-The status line measures context against a 200,000-token window. If you run a model with the 1M-token window, add `"POS_CONTEXT_WINDOW": "1000000"` to the same block, so it doesn't call a session 60% full at 120,000 tokens.
+The status line measures context against a 1,000,000-token window, the size Claude Code's default model runs with. If your model's window is 200,000 tokens (`/context` shows it), add `"POS_CONTEXT_WINDOW": "200000"` to the same block, so the status line speaks at 120,000 tokens rather than 600,000. Without it, you still hear from the status line at your session's first compaction.
 
 ## Licence
 

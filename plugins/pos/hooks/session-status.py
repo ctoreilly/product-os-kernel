@@ -31,9 +31,11 @@ from datetime import datetime, timezone
 MAX_AGE_HOURS = 24
 MAX_MESSAGES = 40
 MAX_CONTEXT = 0.60
-# The context window in tokens. Set POS_CONTEXT_WINDOW=1000000 for a model run
-# with the 1M-token window.
-WINDOW = int(os.environ.get("POS_CONTEXT_WINDOW", "200000"))
+# The context window in tokens. The transcript doesn't record it, so it is
+# assumed. Claude Code's default model runs a 1M-token window; set
+# POS_CONTEXT_WINDOW=200000 for a model with a 200k window. Without it, such a
+# session is still flagged at its first compaction.
+WINDOW = int(os.environ.get("POS_CONTEXT_WINDOW", "1000000"))
 # One small file per session recording what was last announced.
 STATE_DIR = os.path.join(tempfile.gettempdir(), "pos-session-status")
 
