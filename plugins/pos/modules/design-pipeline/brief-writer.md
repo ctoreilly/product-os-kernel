@@ -20,12 +20,12 @@ Paths resolve from `Operations/design-pipeline/` in the repo, except `Context/` 
 2. **State the problem in the user's terms.** Who the user is, what they are trying to get done, the moment they reach this feature, and what goes wrong for them today, citing the input or help article that shows it. "Redesign this page" is not a problem.
 3. **Write the test.** One test the finished design has to pass, stated so a reviewer can check it from the files, and the evidence pass 1 must produce to prove it. A test that only says "simple" or "intuitive" cannot be checked.
 4. **Pin down what exists.** Every production screen the feature touches, in `inputs/` or listed as missing; any existing proposal and whether the design must differ from it; where the code and Figma frames live.
-5. **Set the scope.** Required states, screen widths, screen count, synthetic data, and what is out of bounds.
+5. **Set the scope.** The workflows, screen widths, screen count, synthetic data, and what is out of bounds. A workflow is one thing the user sets out to do, named for it, with the state it starts from, as the user sees it before they act, and the state it ends on, the result in use. Every required state, errors and edges included, belongs to a workflow, so a reader can follow each one from its start to its end without arriving partway in.
 6. **List what only the run owner can answer.** A question whose answer would change the design goes here, with the section it blocks. Do not draft a default answer into the brief around it.
 
 ## Produce, in the project folder
 
-`BRIEF.md`, in this structure. `examples/BRIEF-suggested-pars-review.md`, beside this file in the plugin, is the worked example of every section except the second and the last.
+`BRIEF.md`, in this structure. `examples/BRIEF-suggested-pars-review.md`, beside this file in the plugin, is the worked example of every section except the second and the last; its required states predate workflows, so read its phases as the workflows, each still owing a start and an end state.
 
 - **Title and opening paragraph.** What is being designed, for whom, and what this run produces, in three or four sentences. Then where paths resolve from.
 - **What the inputs establish.** One bullet per input: what it shows and how much weight it carries. Then what is missing.
@@ -35,7 +35,7 @@ Paths resolve from `Operations/design-pipeline/` in the repo, except `Context/` 
 - **What exists today.** Production screens, existing proposals, and how this design must differ from them if it must.
 - **It must fit the platform.** Help articles, code and Figma locations, the area's vocabulary checked against the glossary, and any shell regions to mark as approximated.
 - **Users.** Primary and secondary, routed from `Context/`.
-- **Required states.** Grouped by milestone or scenario, plus errors and edges, the screen count and the widths.
+- **Workflows.** Each named for what the user sets out to do, with its start state, its end state and the states it must pass through, errors and edges placed in the workflow where the user meets them; then the screen count and the widths.
 - **Data.** Synthetic only; name the records, fields and values the screens should use.
 - **Out of bounds for every pass.** Inside `Operations/design-pipeline/`, only the team `FEEDBACK.md`, `templates/`, `system/` and this project's folder (not other projects in `runs/`); in the plugin, only the pass files; outside both, only `Context/`; Figma read only; nothing sent to an external service; render scripts and temporary files kept in the project folder.
 - **Open for the run owner.** Step 6. Empty when the brief is approved.
@@ -50,7 +50,8 @@ A reviewer can answer yes to each of these from `BRIEF.md` and `inputs/` alone:
 - Is the authority named, and is there a production screenshot of every screen the feature touches today, or a note that it is new?
 - Could a reviewer check the test against pass 1's files without asking what it means?
 - Are the code and Figma locations named? When `system/library/SOURCES.md` or `system/reference/SCREENS.md` is still an unfilled sample, a location the inputs do not give may instead be listed under "Open for the run owner", so the brief can finish.
-- Are the required states, widths and out-of-bounds list specific enough that pass 1 would not have to guess?
+- Does every workflow name a start state the user could arrive at and an end state with the result in use?
+- Are the workflows, widths and out-of-bounds list specific enough that pass 1 would not have to guess?
 - Is every open question one only the run owner can answer, and does it say which section it blocks?
 
 ## If you are revising

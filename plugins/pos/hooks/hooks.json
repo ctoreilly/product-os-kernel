@@ -1,5 +1,5 @@
 {
-  "description": "Product OS writing standard (per-turn card, write gate, lint, message gate), context nudge, and customer-data guard setup. Scripts read the user's repo through CLAUDE_PROJECT_DIR and stay silent when its files are absent.",
+  "description": "Product OS writing standard (per-turn card, write gate, lint, message gate), context nudge, session status line, project setup guard, and customer-data guard setup. Scripts read the user's repo through CLAUDE_PROJECT_DIR and stay silent when its files are absent.",
   "hooks": {
     "SessionStart": [
       {
@@ -24,6 +24,11 @@
             "type": "command",
             "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/context-nudge.sh\"",
             "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/session-status.py\"",
+            "timeout": 10
           }
         ]
       }
@@ -37,6 +42,17 @@
             "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/style-guard.sh\" gate",
             "timeout": 10,
             "statusMessage": "Checking writing standard"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/project-guard.sh\"",
+            "timeout": 5,
+            "statusMessage": "Checking project setup"
           }
         ]
       }

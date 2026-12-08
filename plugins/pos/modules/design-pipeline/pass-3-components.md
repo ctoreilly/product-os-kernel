@@ -8,7 +8,7 @@ Paths resolve from `Operations/design-pipeline/` in the repo, except `Context/` 
 
 1. The team feedback log, `FEEDBACK.md`, then the project's `FEEDBACK.md`, both in full. F1 is yours: extract or leave blank.
 2. The run's `BRIEF.md`.
-3. Everything in the run's `pass2/` folder, especially `REUSE.md` and `PRINCIPLES-CHECK.md`, and skim `pass1/CONCEPT.md` so you know why the layout is what it is.
+3. Everything in the run's `pass2/` folder, especially `REUSE.md` and `PRINCIPLES-CHECK.md`, then `pass1/WORKFLOWS.md`, and skim `pass1/CONCEPT.md` so you know why the layout is what it is.
 4. `system/library/SOURCES.md`: the map from each area and layer to its repo and path, and the precedence when sources disagree. Read the repos it names with `gh`, cloning into a scratchpad.
 5. `system/library/`: any extracted pages it holds, whose chrome you should reuse, and whose header comments show how a region is sourced. `system/library/README.md` says what an extracted page is.
 6. `system/components/INVENTORY.md`.
@@ -27,8 +27,8 @@ If `SOURCES.md` still carries its `> Sample.` line, there is no source to read. 
 
 ## Produce, in the run's `pass3/` folder
 
-- `screens/*.html`: one per pass 2 screen, same names, 1440 wide, no build step to view. If you generate them with a script, keep the script here.
-- `index.html`: the click-through in flow order.
+- `screens/*.html`: one per pass 2 screen, same names, 1440 wide, no build step to view. If you generate them with a script, keep the script here. Keep a `data-component` on every element, naming the component as `COMPONENT-MAP.md` does: the `figma-export` skill reads it to place each element as a Figma component.
+- `index.html`: the workflow board, built from `pass1/WORKFLOWS.md`, which the run owner and engineering review. One page that scrolls both ways, with a section per workflow under its name, its screens left to right from its start state to its end state, and a state of a screen directly below that screen. A connector runs from the element the user acts on to the screen it leads to, solid for a user action and dashed where the system moves on, and every screen carries a footnote of two or three lines saying what the reader is looking at. Each screen links to its full file. A step with no screen is drawn as a dashed frame naming the missing step, never skipped.
 - `COMPONENT-MAP.md`: per screen, every element, the component it uses and its source path.
 - `NEW-COMPONENTS.md`: every element that is genuinely new, why no existing component fits, and the nearest existing component it should be built from.
 - `NOTES.md`: every place the shipped product overrode pass 2, every open question from step 4, every region left `NOT EXTRACTED`.

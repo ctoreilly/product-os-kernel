@@ -43,3 +43,5 @@ Subagents get no path substitution, so a fresh agent cannot resolve a plugin var
 For the brief writer, also give the absolute path of `${CLAUDE_PLUGIN_ROOT}/modules/design-pipeline/examples/BRIEF-suggested-pars-review.md`.
 
 Stop at every gate `pipeline.md` names and wait for the run owner's answer.
+
+To put a finished screen into Figma, the user runs `/pos:figma-export`; the pipeline does not export on its own.

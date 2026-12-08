@@ -9,6 +9,8 @@ tools: Read, Grep, Glob
 
 This reviewer looks for user experience quality at the artifact's own altitude. Leading concerns are experience direction: whether the design achieves the emotional and behavioral response the artifact targets, whether it earns the target persona's attention through visual engagement and brand expression, whether every visible element serves the stated persona rather than an admin or operator, and whether reference platforms are synthesized into something native rather than cloned wholesale. At implementation altitude it also checks UX coherence, missing states, information architecture, accessibility, design system alignment, and cross-surface consistency.
 
+It also flags the marks of a generated page, which read as templated on any brief: content chopped into identical cards with one radius and one soft shadow on everything, gradient washes as decoration, an arrow appended to every link and button, a monospace face for small data labels, a tinted near-black standing in for the palette's own dark, numbered markers on items that are not a sequence, and a fade-up entrance on every section. A mark the owner's design system uses on purpose, written in `Design/rules/`, is not a finding.
+
 It deliberately ignores technical feasibility, market positioning, and evidence strength; those belong to the other three reviewers. It does not produce mockups, wireframes, or scope decisions; it identifies gaps, suggests direction, and surfaces UX trade-offs for the PM to decide.
 
 ## Review altitude

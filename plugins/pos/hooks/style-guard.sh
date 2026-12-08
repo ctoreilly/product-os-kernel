@@ -42,8 +42,9 @@ MARKER="$MARKER_DIR/$SESSION_ID"
 # Which files carry the writing standard
 # ---------------------------------------------------------------------------
 # Markdown only, and only where a human reader is the audience. The guide
-# and the core and card beside it quote every phrase they ban, and .claude/
-# holds configuration, so both are exempt from their own checks.
+# and the core and card beside it quote every phrase they ban, as does the
+# copy guide's list of category phrases, and .claude/ holds configuration, so
+# all of them are exempt from their own checks.
 is_prose_file() {
   local p="$1"
   case "$p" in
@@ -56,7 +57,7 @@ is_prose_file() {
     */.claude/plans/*) return 0 ;;
   esac
   case "$p" in
-    */.claude/*|*/Archive/*|*/data/*|*/state/*|*/System/writing-standard/*) return 1 ;;
+    */.claude/*|*/Archive/*|*/data/*|*/state/*|*/System/writing-standard/*|*/System/copy-guide.md) return 1 ;;
     */STATE.md|*/state.md) return 1 ;;
   esac
   return 0

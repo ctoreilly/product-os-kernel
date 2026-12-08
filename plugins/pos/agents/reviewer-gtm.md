@@ -21,7 +21,7 @@ Before drawing on company context, invoke the `org-context` skill, or read `Cont
 
 ## Writing standard
 
-All prose follows the writing standard in `System/writing-standard/`; the hook enforces it. Read `System/writing-standard/writing-guide.md` in full when the gate asks.
+All prose follows the writing standard in `System/writing-standard/`; the hook enforces it. Read `System/writing-standard/writing-guide.md` in full when the gate asks. When the review judges positioning or messaging copy a customer will read, judge it against `System/copy-guide.md`.
 
 ## Output shape
 

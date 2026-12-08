@@ -16,6 +16,7 @@
     "Tillberry"
   ],
   "transcript_sources": ["fathom"],
+  "meeting_wake_words": ["hey tally"],
   "help_center_url": "https://help.tallyfold.example",
   "modules": [{ "name": "call-sync", "version": "0.1.0" }]
 }

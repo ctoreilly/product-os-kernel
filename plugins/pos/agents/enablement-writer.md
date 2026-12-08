@@ -21,7 +21,7 @@ Before drawing on company context, invoke the `org-context` skill, or read `Cont
 
 ## Writing standard
 
-All prose follows the writing standard in `System/writing-standard/`; the hook enforces it. Read `System/writing-standard/writing-guide.md` in full when the gate asks.
+All prose follows the writing standard in `System/writing-standard/`; the hook enforces it. Read `System/writing-standard/writing-guide.md` in full when the gate asks. Customer-facing material (launch content, release notes, sales collateral, anything a buyer reads) follows `System/copy-guide.md` instead, read in full before drafting. Material for your own team, such as a demo script or an internal brief, stays on the writing standard.
 
 ## Output
 
