@@ -2,6 +2,8 @@
 
 The Claude Code plugin behind the [Product OS starter](https://github.com/ctoreilly/product-os). It holds the parts of the system that run: twelve agents for product, design, and marketing work, ten skills, the writing-standard hooks, and optional modules. Your company's context, templates, and writing standard live in your copy of the starter, so updating this plugin never touches your files.
 
+New to it? [Start here](docs/index.md) walks from cloning the starter to a running system, and [the work board demo](https://ctoreilly.github.io/product-os-kernel/work-board-demo/) shows it on a made-up team's data.
+
 ## Install
 
 You do not need to install this directly. Clone the starter, open it in Claude Code, and accept the `pos` plugin when Claude Code offers it; the starter's `.claude/settings.json` points at this marketplace. Then run `/pos:setup`.
