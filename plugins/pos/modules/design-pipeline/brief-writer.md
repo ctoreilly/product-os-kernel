@@ -25,7 +25,7 @@ Paths resolve from `Operations/design-pipeline/` in the repo, except `Context/` 
 
 ## Produce, in the project folder
 
-`BRIEF.md`, in this structure. `examples/BRIEF-suggested-pars-review.md`, beside this file in the plugin, is the worked example of every section except the second and the last; its required states predate workflows, so read its phases as the workflows, each still owing a start and an end state.
+`BRIEF.md`, in this structure. `examples/BRIEF-suggested-pars-review.md`, beside this file in the plugin, is the worked example of every section, as written for the run owner's brief check with two questions still open.
 
 - **Title and opening paragraph.** What is being designed, for whom, and what this run produces, in three or four sentences. Then where paths resolve from.
 - **What the inputs establish.** One bullet per input: what it shows and how much weight it carries. Then what is missing.
