@@ -19,12 +19,23 @@ Update with `/plugin update pos@product-os`.
 
 - `plugins/pos/agents/`: strategist, prd-writer, prototyper, researcher, frontend-designer, pmm-strategist, competitive-analyst, enablement-writer, and four reviewers (customer, design, engineering, go-to-market).
 - `plugins/pos/skills/`: `org-context`, `call-summary`, `writing-feedback`, `backlog-triage`, `rfp-narrative`, `brand-assets`, `new-project`, `meeting-asks`, and the maintenance skills `setup`, `doctor`, `add-module`, and `upgrade`, plus `call-sync`, `design-pipeline` and `work-board`, which run their modules once installed, and `figma-export` and `work-board-diagnose`, which work on an installed design pipeline and board.
-- `plugins/pos/hooks/`: the per-turn writing card, the write gate and lint, the message gate, the context nudge, and the session check for the local customer-data store. Each reads your repo through `CLAUDE_PROJECT_DIR` and stays silent when the file it needs is absent.
+- `plugins/pos/hooks/`: the per-turn writing card, the write gate and lint, the message gate, the context nudge, and the session check for the local customer-data store, each of which reads your repo through `CLAUDE_PROJECT_DIR` and stays silent when the file it needs is absent. Two more need no file of yours. The project guard adds whatever a build in `Projects/` is missing when a file is written into it, so every build has the STATE.md a later session starts from. The session status line has Claude open its reply with a one-line check when a session passes a day old, 40 of your messages, a compaction, or 60% of its context, so you know when a fresh session would hold the thread better. It says so once for each, not before every reply.
 - `plugins/pos/modules/`: optional additions a user installs on request. `call-sync` pulls Fathom or Gong transcripts into the local data store. `design-pipeline` takes a feature from a PRD to engineering-ready screens of your product, through a brief, three design passes, two independent reviews, and four owner gates. `work-board` puts a local page and a menu bar count on a Mac showing what each Claude desktop session is waiting on you for, grouped by project, process and deliverable. `modules/README.md` is the contract a module's `MODULE.md` follows.
 
 ## Turning a hook off
 
-Each hook reads a file in your repo, so deleting the file turns the hook off. Delete `System/writing-standard/message-gate-card.md` to stop the check on long chat messages, or `System/writing-standard/writing-guide.md` to stop the write gate and lint.
+Most hooks read a file in your repo, so deleting the file turns the hook off. Delete `System/writing-standard/message-gate-card.md` to stop the check on long chat messages, or `System/writing-standard/writing-guide.md` to stop the write gate and lint.
+
+The project guard and the session status line read no file of yours, so each has a setting instead. Add the line for the one you want off to an `env` block in your repo's `.claude/settings.json`, and it's off from your next session:
+
+```json
+"env": {
+  "POS_PROJECT_GUARD": "off",
+  "POS_SESSION_STATUS": "off"
+}
+```
+
+The status line measures context against a 200,000-token window. If you run a model with the 1M-token window, add `"POS_CONTEXT_WINDOW": "1000000"` to the same block, so it doesn't call a session 60% full at 120,000 tokens.
 
 ## Licence
 
