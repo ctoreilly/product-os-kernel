@@ -52,7 +52,7 @@ I set the problem, designed the stages and gates, and was the run owner on the f
 
 1. Run `/pos:add-module design-pipeline`. It adds `Operations/design-pipeline/` to your repo, with the team feedback log, the run templates and an empty `system/` folder for your product's design system.
 2. Fill `system/` in the order `Operations/design-pipeline/system/CLAUDE.md` gives, tokens and the component inventory first. Ask Claude to do it, for example "fill the design pipeline's tokens from" followed by the path to your theme file. Until it's filled, runs still work, but they mark every token and component as a stand-in.
-3. Read [Tallyfold's brief](https://github.com/ctoreilly/product-os-kernel/blob/main/plugins/pos/modules/design-pipeline/examples/BRIEF-suggested-pars-review.md) to see what a good brief asks for: the test, what the design must not copy, the states it has to cover, and the data to draw with.
+3. Read [Tallyfold's brief](https://github.com/ctoreilly/product-os-kernel/blob/main/plugins/pos/modules/design-pipeline/examples/BRIEF-suggested-pars-review.md) to see what a good brief asks for: the test, what the design must not copy, each task it has to cover from start to finish, the data to draw with, and the questions only you can answer.
 
 ### How to run it
 
