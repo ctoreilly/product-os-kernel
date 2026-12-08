@@ -76,7 +76,7 @@ def intro(m):
     moment = "%s on %s %d %s %d" % (when.strftime("%H:%M"), when.strftime("%A"), when.day, when.strftime("%B"), when.year)
     fill = {"moment": moment, "waiting": number(c.get("waiting", 0), True), "install": INSTALL,
             "projects": number(sum(1 for u in units.values() if u.get("kind") == "project" and not u.get("parent"))),
-            "processes": number(sum(1 for u in units.values() if u.get("kind") == "operation"))}
+            "processes": number(sum(1 for u in units.values() if u.get("kind") == "operation" and not u.get("parent")))}
     html = open(os.path.join(PAGE, "intro.html"), encoding="utf-8").read()
     for k, v in fill.items():
         html = html.replace("{{%s}}" % k, v)

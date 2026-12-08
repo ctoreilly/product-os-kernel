@@ -38,7 +38,7 @@ Two deliverables: the October release notes and the Group edition one-pager. The
 | Group edition | The transfers prototype stopped on an error at 08:28, when the API was overloaded | Stalled |
 | Supplier hub onboarding | Review the three supplier onboarding emails and pick subject lines | Review |
 | Weekly deal review | Re-export the CRM report with close dates, then rerun | Your step |
-| Design pipeline | Choose a direction for the suggested pars review | Your step |
+| Suggested pars review run | Choose a direction for the suggested pars review | Your step |
 | Outside a project | Choose what leads Thursday's all-hands notes | Decide |
 | Outside a project | Merge pull request 41, a 48-line template | Your step, Quick yes |
 | Teammates' pull requests | Review a teammate's pull request 39, an update to the Crateworth competitor file; the board doesn't name its author | Review |
@@ -55,7 +55,7 @@ Folded below the list, so each shows once:
 ## The other pages
 
 - **Projects:** the four projects that moved this week as cards, and weekly food cost under Quiet. Each project's card has its sessions, working files and published pages.
-- **Processes:** the deal review's failed run with Maren's step, the pipeline run at its direction check across its passes, and the renewal board's last run. Each process's card has the session that last worked on it.
+- **Processes:** the deal review's failed run with Maren's step, the pipeline run at its direction check across its passes, and the renewal board's last run. Each process's card has the session that last worked on it; the design pipeline's is on its run's card, which the process card lists under Parts.
 - **Deliverables:** the release notes, whose report joins the count on Monday 19 October, and the one-pager with its page and pull request 40.
 - **Outside:** the all-hands notes, the pricing page brief template with pull request 41, and the question about archiving the spring pricing experiments, which has waited over a week.
 - **Pull requests:** Maren's pull request 41, ready to merge, and a teammate's pull request 39 asking her review. Her draft, 42, stays off the list until it's marked ready.
