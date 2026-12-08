@@ -355,7 +355,12 @@ def pipeline_run(path, now):
         mt = int(os.stat(os.path.join(path, "STATE.md")).st_mtime * 1000)
     except OSError:
         pass
+    # The log dates its lines by day only. The run reached the gate when it last wrote STATE.md, so the
+    # file's time is the gate's time when it falls on the last logged day. On another day something
+    # touched the file later, and the logged day's midnight keeps the day count right.
     since = local_ms(last_day + " 00:00:00") if last_day else mt
+    if last_day and mt and datetime.datetime.fromtimestamp(mt / 1000).strftime("%Y-%m-%d") == last_day:
+        since = mt
     gate_idx = next((i for i, s in enumerate(PIPE_STAGES) if s[3] and s[3].lower() == stage_name.lower()), None)
     stages = []
     for i, (sid, words, gnum, gname) in enumerate(PIPE_STAGES):

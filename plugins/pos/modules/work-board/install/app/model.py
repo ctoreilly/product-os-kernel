@@ -528,9 +528,12 @@ def scan_units():
         key = "o:" + e.name
         units[key] = {"key": key, "kind": "operation", "name": NAME_OVERRIDES.get(key, humanize(e.name)),
                       "purpose": first_para(os.path.join(e.path, "RUNBOOK.md")), "stage": "", "mtime": newest_mtime(e.path, 1)}
-        runs = os.path.join(e.path, "pipeline", "runs")
-        if os.path.isdir(runs):
-            for r in sorted(os.scandir(runs), key=lambda r: r.name):
+        if e.name != "design-pipeline":
+            continue
+        # Each design pipeline run is a unit of its own, from runs/ or pipeline/runs/, the two folders
+        # unit_of_path and sources/runs.py (PIPE_RUNS) read.
+        for runs in (os.path.join(e.path, "runs"), os.path.join(e.path, "pipeline", "runs")):
+            for r in sorted(os.scandir(runs), key=lambda r: r.name) if os.path.isdir(runs) else []:
                 if r.is_dir():
                     rk = "o:%s/%s" % (e.name, r.name)
                     units[rk] = {"key": rk, "kind": "operation", "parent": key,
