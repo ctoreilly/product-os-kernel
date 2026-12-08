@@ -239,8 +239,11 @@ function runsHtml(u) {
     else words = L.started ? 'Outcome not read.' : 'It hasn’t run yet.';
     if (run.stalled) { words = 'Running well past its usual length. ' + words; cls = 'bad'; tint = 'fail'; }
     var next = run.nextWords || (run.next ? WB.longDate(run.next, true) : '');
+    // A start read from a date alone (the pipeline's run) sits at midnight to the millisecond: show the day, not a made-up 00:00.
+    var s0 = L.started ? new Date(L.started) : null;
+    var dayOnly = !!s0 && s0.getTime() === new Date(s0.getFullYear(), s0.getMonth(), s0.getDate()).getTime();
     return '<div class="cd-run" data-k="run:' + esc(run.key) + '" data-a="1"><div class="cd-run-t"><b>' + esc(run.name) + '</b><span>' + esc(next ? 'Next run ' + next : (run.schedule || '')) + '</span></div>' +
-      (L.started ? '<p class="small">Last run ' + esc(WB.longDate(L.started, true)) + '</p>' : '') +
+      (L.started ? '<p class="small">Last run ' + esc(WB.longDate(L.started, !dayOnly)) + '</p>' : '') +
       '<p' + (cls ? ' class="' + cls + '"' : '') + '>' + esc(words) + '</p></div>';
   }).join('');
   return '<section class="tile cd-sec' + WB.tint(tint) + '" data-k="sec:runs" aria-label="Runs">' + h2(runs.length > 1 ? 'Runs' : 'Its run') +
