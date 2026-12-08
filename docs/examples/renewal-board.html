@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renewal board, made-up example | Tallyfold</title>
+<style>
+  :root {
+    --ink: #1d2433; --muted: #5b6475; --line: #dfe3ea; --bg: #f6f7f9; --card: #ffffff;
+    --imminent: #b42318; --imminent-bg: #fef3f2;
+    --high: #c4320a; --high-bg: #fff4ed;
+    --medium: #93370d; --medium-bg: #fffaeb;
+    --thin: #475467; --thin-bg: #f2f4f7;
+    --low: #05603a; --low-bg: #ecfdf3;
+    --none: #155b75; --none-bg: #ecfbff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 32px 20px 64px; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 600; color: #6941c6; background: #f4f3ff;
+    border: 1px solid #d9d6fe; border-radius: 999px; padding: 2px 10px; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 12px 0 4px; }
+  h2 { font-size: 19px; margin: 36px 0 12px; }
+  h3 { font-size: 18px; margin: 0; }
+  .sub { color: var(--muted); margin: 0 0 16px; }
+  .note { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 15px; }
+  .note p { margin: 0 0 8px; } .note p:last-child { margin: 0; }
+  .totals { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 14px; }
+  .totals li { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; }
+  .totals a { color: inherit; text-decoration: none; }
+  .changes { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 6px 16px; margin: 0; list-style: none; }
+  .changes li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .changes li:last-child { border-bottom: 0; }
+  .renewal { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: 10px;
+    padding: 18px 20px; margin: 0 0 16px; }
+  .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .rating { font-size: 14px; font-weight: 700; color: var(--c); background: var(--cbg); border-radius: 999px; padding: 2px 12px; white-space: nowrap; }
+  .facts { color: var(--muted); font-size: 14px; margin: 4px 0 10px; }
+  .reason { font-weight: 600; margin: 0 0 12px; }
+  dl { margin: 0; }
+  dt { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-top: 10px; }
+  dd { margin: 2px 0 0; }
+  .quotes { margin: 14px 0 0; padding: 12px 14px; background: var(--bg); border-radius: 8px; list-style: none; }
+  .quotes li { margin: 0 0 8px; } .quotes li:last-child { margin: 0; }
+  .quotes q { font-style: italic; }
+  .who { display: block; color: var(--muted); font-size: 13px; }
+  .usage { font-size: 14px; margin: 12px 0 0; }
+  .r-imminent { --c: var(--imminent); --cbg: var(--imminent-bg); }
+  .r-high { --c: var(--high); --cbg: var(--high-bg); }
+  .r-medium { --c: var(--medium); --cbg: var(--medium-bg); }
+  .r-thin { --c: var(--thin); --cbg: var(--thin-bg); }
+  .r-low { --c: var(--low); --cbg: var(--low-bg); }
+  .r-none { --c: var(--none); --cbg: var(--none-bg); }
+  .how { font-size: 15px; }
+  .how li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<main>
+
+<span class="tag">Made-up example</span>
+<h1>Renewals in the next 120 days</h1>
+<p class="sub">Tallyfold renewal board, built Sunday 11 October 2026 for renewals from 11 October 2026 to 8 February 2027.</p>
+
+<div class="note">
+  <p>Tallyfold, its customers and every person and quote on this page are invented. The page shows what the renewal board builds each week for a customer success team, using six of Tallyfold's renewals. A real board lists every renewal in the window.</p>
+  <p>Each renewal is rated on the team's own levels: no risk, low, medium, high and imminent, or not enough evidence when the customer hasn't said enough to rate. The CSM's own rating is shown beside it and never feeds it.</p>
+</div>
+
+<ul class="totals" aria-label="Renewals on this page">
+  <li>6 renewals, 58 locations, $187,944 a year</li>
+  <li><a href="#pebble-and-pine">1 imminent</a></li>
+  <li><a href="#saltmarsh">1 high</a></li>
+  <li><a href="#copperline">1 medium</a></li>
+  <li><a href="#ridgeway">1 not enough evidence</a></li>
+  <li><a href="#lantern-house">1 low</a></li>
+  <li><a href="#juniper-yard">1 no risk</a></li>
+</ul>
+
+<h2>What changed since last week</h2>
+<ul class="changes">
+  <li><strong>Pebble &amp; Pine Bakeries moved from medium to imminent.</strong> The owner wrote on 7 October that they're moving to the inventory that comes with their Tillberry plan.</li>
+  <li><strong>Lantern House Hospitality moved from medium to low.</strong> The director of operations said on 6 October that invoice matching works now.</li>
+  <li><strong>Copperline Taqueria Group is new on the board, rated medium.</strong> Its 7 February renewal came into the 120-day window on 10 October.</li>
+  <li><strong>Saltmarsh Kitchen Co. has 20 days left to give notice.</strong> Its contract renews on its own unless they give notice by 31 October.</li>
+</ul>
+
+<h2>Renewals</h2>
+
+<article class="renewal r-imminent" id="pebble-and-pine">
+  <div class="top"><h3>Pebble &amp; Pine Bakeries</h3><span class="rating">Imminent</span></div>
+  <p class="facts">4 locations, Essentials edition, $7,152 a year. Renews 1 December 2026 and doesn't renew on its own. CSM's rating: medium.</p>
+  <p class="reason">The owner says they're moving to the inventory that comes free with their Tillberry POS plan.</p>
+  <dl>
+    <dt>What's happening</dt>
+    <dd>Hana Petrovic, the owner, wrote on 7 October that the bakeries will use Tillberry's inventory from December. In September she'd only said Tillberry had offered it.</dd>
+    <dt>What you need to know</dt>
+    <dd>All four bakeries still count and order in Tallyfold every week, so the kitchens haven't left. The decision is Hana's, and it's about price. Tillberry's inventory emails an order to the supplier and gets nothing back, so the bakeries would lose the confirmations and substitutions they see before each delivery today.</dd>
+    <dt>What to do next</dt>
+    <dd>Ask Hana for thirty minutes with her and one of her kitchen managers before 1 November, and walk an order from the count to the supplier's confirmation in Tallyfold beside the same order in Tillberry.</dd>
+  </dl>
+  <ul class="quotes">
+    <li><q>We're going with what comes in the Tillberry plan. It's free and it's one bill.</q><span class="who">Hana Petrovic, owner, email, 7 Oct</span></li>
+    <li><q>Tillberry offered us their inventory for nothing. I said I'd think about it.</q><span class="who">Hana Petrovic, owner, quarterly check-in, 15 Sep</span></li>
+  </ul>
+  <p class="usage"><strong>Ordering from a count:</strong> 4 of 4 locations last week, 4 of 4 in August.</p>
+</article>
+
+<article class="renewal r-high" id="saltmarsh">
+  <div class="top"><h3>Saltmarsh Kitchen Co.</h3><span class="rating">High</span></div>
+  <p class="facts">6 locations, Kitchen edition, $16,488 a year. Renews 30 November 2026 on its own unless they give notice by 31 October. CSM's rating: low.</p>
+  <p class="reason">Two kitchens stopped counting when their kitchen managers left, and the owner has noticed.</p>
+  <dl>
+    <dt>What's happening</dt>
+    <dd>The kitchen managers at Pier Road and Quay Lane left in August. Neither replacement has counted in Tallyfold, and both kitchens are ordering by text again.</dd>
+    <dt>What you need to know</dt>
+    <dd>The other four kitchens order from a count every week. The owner, Nadia Foss, is paying for six locations and sees four using it, and the notice date is 31 October.</dd>
+    <dt>What to do next</dt>
+    <dd>Book an onboarding call for each new kitchen manager to do their first count before 31 October, and tell Nadia when both kitchens have ordered from one.</dd>
+  </dl>
+  <ul class="quotes">
+    <li><q>I'm paying for six and using four.</q><span class="who">Nadia Foss, owner, email, 30 Sep</span></li>
+    <li><q>Since Dev left, Pier Road's back on the clipboard.</q><span class="who">Nadia Foss, owner, check-in, 22 Sep</span></li>
+  </ul>
+  <p class="usage"><strong>Ordering from a count:</strong> 4 of 6 locations last week, 6 of 6 in July.</p>
+</article>
+
+<article class="renewal r-medium" id="copperline">
+  <div class="top"><h3>Copperline Taqueria Group</h3><span class="rating">Medium</span></div>
+  <p class="facts">9 locations, Group edition, $31,212 a year. Renews 7 February 2027 and doesn't renew on its own. CSM's rating: low. New on the board this week.</p>
+  <p class="reason">The group is opening a commissary kitchen in March, and its director of operations named Crateworth because it handles commissaries.</p>
+  <dl>
+    <dt>What's happening</dt>
+    <dd>Copperline plans to make its salsas and marinades in one central kitchen from March and send them to every taqueria. Marisol Vance, the director of operations, raised it at the quarterly review on 8 October.</dd>
+    <dt>What you need to know</dt>
+    <dd>All nine taquerias order from a count every week, and Marisol called the central order guide the best thing they did this year. Tallyfold doesn't plan commissary production, so the question is whether the commissary can run beside Tallyfold rather than inside it.</dd>
+    <dt>What to do next</dt>
+    <dd>Ask Marisol what the commissary will make and how the taquerias will order from it, before the renewal conversation starts in December. If transfers between locations cover it, show her how. If they don't, say so early.</dd>
+  </dl>
+  <ul class="quotes">
+    <li><q>We open the commissary in March, and you don't do commissary. Crateworth does.</q><span class="who">Marisol Vance, director of operations, quarterly review, 8 Oct</span></li>
+    <li><q>The central guide is the best thing we've done this year.</q><span class="who">Marisol Vance, director of operations, quarterly review, 8 Oct</span></li>
+  </ul>
+  <p class="usage"><strong>Ordering from a count:</strong> 9 of 9 locations last week, 9 of 9 in August.</p>
+</article>
+
+<article class="renewal r-thin" id="ridgeway">
+  <div class="top"><h3>Ridgeway Diner Co.</h3><span class="rating">Not enough evidence</span></div>
+  <p class="facts">3 locations, Kitchen edition, $8,244 a year. Renews 12 December 2026 on its own unless they give notice by 12 November. CSM's rating: low.</p>
+  <p class="reason">Nobody at Ridgeway has said anything on record since onboarding, so there's nothing to rate.</p>
+  <dl>
+    <dt>What's happening</dt>
+    <dd>Ridgeway finished onboarding in December 2025 and hasn't been on a call or written to Tallyfold since.</dd>
+    <dt>What you need to know</dt>
+    <dd>All three diners order from a count every week, which is a good sign. Silence still isn't evidence either way, so the board won't call this renewal low risk.</dd>
+    <dt>What to do next</dt>
+    <dd>Call the owner before the notice date on 12 November and ask how the year went and what they'd change.</dd>
+  </dl>
+  <ul class="quotes">
+    <li>Nothing from the customer since onboarding.</li>
+  </ul>
+  <p class="usage"><strong>Ordering from a count:</strong> 3 of 3 locations last week, 3 of 3 in August.</p>
+</article>
+
+<article class="renewal r-low" id="lantern-house">
+  <div class="top"><h3>Lantern House Hospitality</h3><span class="rating">Low</span></div>
+  <p class="facts">14 locations, Group edition, $48,552 a year. Renews 20 January 2027 and doesn't renew on its own. CSM's rating: medium.</p>
+  <p class="reason">The invoice problem that raised the rating in August is fixed, in the customer's own words.</p>
+  <dl>
+    <dt>What's happening</dt>
+    <dd>In August, invoice match failed on Lantern House's produce invoices, which arrived as photos. Their produce supplier joined the Supplier hub in September, and on 6 October the director of operations said the invoices match now.</dd>
+    <dt>What you need to know</dt>
+    <dd>The rating came down because Lantern House said the problem was fixed, not because the support ticket closed. Every location orders from a count each week.</dd>
+    <dt>What to do next</dt>
+    <dd>Start the renewal conversation in early December, and ask Owen whether he'd take a reference call from another group with the same problem.</dd>
+  </dl>
+  <ul class="quotes">
+    <li><q>Since Greenleaf moved onto the hub, the invoices match. That's sorted.</q><span class="who">Owen Achterberg, director of operations, check-in, 6 Oct</span></li>
+    <li><q>Half our produce invoices arrive as photos, so the matching is useless to us.</q><span class="who">Owen Achterberg, director of operations, support call, 18 Aug</span></li>
+  </ul>
+  <p class="usage"><strong>Ordering from a count:</strong> 14 of 14 locations last week, 13 of 14 in August.</p>
+</article>
+
+<article class="renewal r-none" id="juniper-yard">
+  <div class="top"><h3>Juniper Yard Group</h3><span class="rating">No risk</span></div>
+  <p class="facts">22 locations, Group edition, $76,296 a year. Renews 15 January 2027 on its own unless they give notice by 16 December. CSM's rating: no risk.</p>
+  <p class="reason">Every location orders from a count each week, and they've asked to add a new one.</p>
+  <dl>
+    <dt>What's happening</dt>
+    <dd>Juniper Yard opens a 23rd location, Fairview, in March, and wants it on the central order guide from opening day.</dd>
+    <dt>What you need to know</dt>
+    <dd>Fairview adds $3,468 a year at the Group edition's $289 a month, so the renewal can go out for 23 locations.</dd>
+    <dt>What to do next</dt>
+    <dd>Send Dana a renewal quote for 23 locations before 16 December, and book Fairview's onboarding for February.</dd>
+  </dl>
+  <ul class="quotes">
+    <li><q>We're opening Fairview in March, and I want it on the guide from day one.</q><span class="who">Dana Whitcombe, director of operations, quarterly review, 29 Sep</span></li>
+  </ul>
+  <p class="usage"><strong>Ordering from a count:</strong> 22 of 22 locations last week, 22 of 22 in August.</p>
+</article>
+
+<h2>How to read this page</h2>
+<ul class="how">
+  <li>A rating comes only from what the customer said and did: their calls, emails and notes from their meetings, each dated. Something Tallyfold's own people said is never counted.</li>
+  <li>A warning comes down only when the customer says the problem is fixed.</li>
+  <li>Ordering from a count is the share of a customer's locations that ordered from a count in Tallyfold that week, the usage measure Tallyfold watches most closely.</li>
+  <li>Every quote on the page appears word for word in a call, email or note, or the page isn't published.</li>
+</ul>
+
+</main>
+</body>
+</html>
