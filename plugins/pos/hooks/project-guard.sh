@@ -12,8 +12,13 @@
 #
 # The row format is the one the starter's Projects/CLAUDE.md sets and the work
 # board reads: | `<slug>` | <stage> | <purpose> |.
+#
+# It reads no file of the owner's that could be deleted to stop it, so
+# POS_PROJECT_GUARD=off, set in the env block of .claude/settings.json, turns
+# it off.
 set -uo pipefail
 
+[ "${POS_PROJECT_GUARD:-}" = "off" ] && exit 0
 command -v jq >/dev/null 2>&1 || exit 0
 INPUT=$(cat 2>/dev/null) || exit 0
 FILE=$(printf '%s' "$INPUT" | jq -r '.tool_input.file_path // .tool_input.notebook_path // empty' 2>/dev/null)

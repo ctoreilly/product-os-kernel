@@ -4,10 +4,18 @@
 Drift sets in long before the context window fills, so context use alone is a
 weak signal. This reads the transcript and works out the session's age, how
 many messages the owner has typed, how many times it was compacted, and how much
-of the context window the last reply used. When any threshold below is
+of the context window the last reply used. When a threshold below is first
 crossed, it adds context asking Claude to open its reply with one plain line
 on where the session is, and to check the plan's 5-hour limit where the
 client can report it.
+
+It speaks once per crossing, not before every reply. It speaks again only when
+something new is crossed: another compaction, another day of age, or a
+threshold not yet announced. What it last announced is kept per session in the
+temp folder; if that record is lost, it speaks once more.
+
+POS_SESSION_STATUS=off, set in the env block of .claude/settings.json, turns it
+off.
 
 Silent below every threshold. Exits 0 and stays silent on any unexpected
 condition: a broken status check must never hold a prompt.
@@ -17,6 +25,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 from datetime import datetime, timezone
 
 MAX_AGE_HOURS = 24
@@ -25,13 +34,21 @@ MAX_CONTEXT = 0.60
 # The context window in tokens. Set POS_CONTEXT_WINDOW=1000000 for a model run
 # with the 1M-token window.
 WINDOW = int(os.environ.get("POS_CONTEXT_WINDOW", "200000"))
+# One small file per session recording what was last announced.
+STATE_DIR = os.path.join(tempfile.gettempdir(), "pos-session-status")
 
 # Messages the harness writes as the user: notifications, command echoes,
-# compaction summaries. None of them is the owner typing.
+# compaction summaries, and the brief a session gets when another session starts
+# it. None of them is the owner typing.
 NOT_TYPED = re.compile(
-    r"^\s*<(task-notification|side-sessions-event|ci-monitor-event|command-name|"
-    r"command-message|local-command-stdout|local-command-caveat|system-reminder)",
+    r"^\s*(<(task-notification|side-sessions-event|ci-monitor-event|command-name|"
+    r"command-message|local-command-stdout|local-command-caveat|system-reminder)"
+    r"|(Background|Task) \(from the session that started this one\))",
 )
+# The app can put a note, such as the linked-sessions reminder or the artifact
+# being viewed, in front of what the owner types. The note is not theirs; the
+# words after it are.
+REMINDER = re.compile(r"<(system-reminder|artifact-view-context)\b[^>]*>.*?</\1>", re.S)
 
 
 def load(path):
@@ -58,6 +75,7 @@ def typed_text(entry):
         if not parts:
             return None
         text = "\n".join(parts)
+    text = REMINDER.sub("", text)
     if not text.strip() or NOT_TYPED.match(text):
         return None
     return text
@@ -74,7 +92,8 @@ def status(entries, prompt, now):
     typed = [t for t in (typed_text(e) for e in entries) if t is not None]
     messages = len(typed)
     # The prompt being submitted may not be in the transcript yet.
-    if prompt and (not typed or typed[-1].strip() != prompt.strip()):
+    current = typed_text({"type": "user", "message": {"content": prompt}}) if prompt else None
+    if current and (not typed or typed[-1].strip() != current.strip()):
         messages += 1
 
     compactions = sum(
@@ -110,6 +129,47 @@ def crossed(s):
     return reasons
 
 
+def marks(s):
+    """What has been crossed, as counts that only grow within a session."""
+    return {
+        "compactions": s["compactions"],
+        "days": int(s["age_hours"] // 24) if s["age_hours"] > MAX_AGE_HOURS else 0,
+        "messages": int(s["messages"] >= MAX_MESSAGES),
+        "context": int(s["context"] > MAX_CONTEXT),
+    }
+
+
+def state_path(hook, transcript):
+    sid = hook.get("session_id") or os.path.splitext(os.path.basename(transcript))[0]
+    sid = re.sub(r"[^A-Za-z0-9_-]", "", sid)
+    return os.path.join(STATE_DIR, sid + ".json") if sid else None
+
+
+def read_announced(path):
+    """The marks last announced in this session; empty if none or unreadable."""
+    if not path:
+        return {}
+    try:
+        with open(path) as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    return {k: v for k, v in data.items() if isinstance(v, int)}
+
+
+def save_announced(path, announced):
+    if not path:
+        return
+    try:
+        os.makedirs(STATE_DIR, exist_ok=True)
+        with open(path, "w") as f:
+            json.dump(announced, f)
+    except OSError:
+        pass
+
+
 def age_words(hours):
     if hours < 1:
         return "under an hour"
@@ -134,6 +194,8 @@ def message(s, reasons):
 
 
 def main():
+    if os.environ.get("POS_SESSION_STATUS") == "off":
+        return 0
     hook = json.load(sys.stdin)
     path = hook.get("transcript_path")
     if not path or not os.path.isfile(path):
@@ -142,10 +204,15 @@ def main():
     reasons = crossed(s)
     if not reasons:
         return 0
+    current, record = marks(s), state_path(hook, path)
+    announced = read_announced(record)
+    if not any(v > announced.get(k, 0) for k, v in current.items()):
+        return 0
     print(json.dumps({"hookSpecificOutput": {
         "hookEventName": "UserPromptSubmit",
         "additionalContext": message(s, reasons),
     }}))
+    save_announced(record, {k: max(v, announced.get(k, 0)) for k, v in current.items()})
     return 0
 
 
