@@ -23,7 +23,7 @@ Before drawing on company context, invoke the `org-context` skill, or read `Cont
 
 ## Writing standard
 
-All prose follows the writing standard in `System/writing-standard/`; the hook enforces it. Read `System/writing-standard/writing-guide.md` in full when the gate asks.
+All prose follows the writing standard in `System/writing-standard/`; the hook enforces it. Read `System/writing-standard/writing-guide.md` in full when the gate asks. Customer-facing copy (one-pagers, launch content, web pages, any page a customer reads) follows `System/copy-guide.md` instead, read in full before drafting. A value statement there has to be true of the product as shipped, but it doesn't need a proof point; the evidence rule above governs naming pillars, personas and use cases, not what a customer gets.
 
 ## Output
 

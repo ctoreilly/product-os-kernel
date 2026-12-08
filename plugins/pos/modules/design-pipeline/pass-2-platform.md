@@ -8,7 +8,7 @@ Paths resolve from `Operations/design-pipeline/` in the repo, except `Context/` 
 
 1. The team feedback log, `FEEDBACK.md`, then the project's `FEEDBACK.md`, both in full.
 2. The run's `BRIEF.md` and `inputs/`.
-3. Everything in the run's `pass1/` folder: `CONCEPT.md`, `FLOW.md`, `DECISIONS.md`, every wireframe and every render.
+3. Everything in the run's `pass1/` folder: `CONCEPT.md`, `WORKFLOWS.md`, `DECISIONS.md`, every wireframe and every render.
    Then the final concept review in the run's `review/` folder and the run owner's direction-check and concept-check notes, if the run recorded any. Points the review passed down as notes are yours to resolve.
 4. `system/CLAUDE.md`, then `system/PRINCIPLES.md` and `system/DECISIONS.md` in full, `system/tokens/product.css`, and `system/components/INVENTORY.md`. Use `system/reference/SCREENS.md` when you need to see how an existing screen is composed. Where any of these still carries its `> Sample.` line or sample status, say in `DECISIONS.md` which layer is missing and use neutral values marked as such; never invent the product's.
 5. `Context/product/glossary.md`, for every label you write.
@@ -24,7 +24,7 @@ Paths resolve from `Operations/design-pipeline/` in the repo, except `Context/` 
 ## Produce, in the run's `pass2/` folder
 
 - `screens/*.html`: one file per pass 1 screen, same names, at 1440 wide, importing or inlining the token CSS, no build step. Load the font family the tokens name from Google Fonts when it is a web font (a font stylesheet is not an external service in this sense), so every width you check is the width that ships. Every element carries `data-component` naming its inventory component, or `data-component="NEW: <name>"` for an element on the new list.
-- `index.html`: a click-through in flow order.
+- `index.html`: a click-through in the order of `WORKFLOWS.md`.
 - `PRINCIPLES-CHECK.md`: the principle and rule check above, then the changes made to pass 1 and why, then the three weakest points.
 - `REUSE.md`: the updated reuse register: every element that reuses an inventory component, and every element that genuinely needs something new, with the reason no existing component fits.
 - `DECISIONS.md`: platform choices pass 1 did not make, with reasons, including nearest-token substitutions and any `system/` layer that was still a sample.

@@ -1,6 +1,6 @@
 # Product OS kernel
 
-The Claude Code plugin behind the [Product OS starter](https://github.com/ctoreilly/product-os). It holds the parts of the system that run: twelve agents for product, design, and marketing work, ten skills, the writing-standard hooks, and optional modules. Your company's context, templates, and writing standard live in your copy of the starter, so updating this plugin never touches your files.
+The Claude Code plugin behind the [Product OS starter](https://github.com/ctoreilly/product-os). It holds the parts of the system that run: twelve agents for product, design, and marketing work, seventeen skills, the writing-standard hooks, and optional modules. Your company's context, templates, and writing standard live in your copy of the starter, so updating this plugin never touches your files.
 
 ## Install
 
@@ -18,7 +18,7 @@ Update with `/plugin update pos@product-os`.
 ## What is in it
 
 - `plugins/pos/agents/`: strategist, prd-writer, prototyper, researcher, frontend-designer, pmm-strategist, competitive-analyst, enablement-writer, and four reviewers (customer, design, engineering, go-to-market).
-- `plugins/pos/skills/`: `org-context`, `call-summary`, `writing-feedback`, `backlog-triage`, `rfp-narrative`, `brand-assets`, and the maintenance skills `setup`, `doctor`, `add-module`, and `upgrade`, plus `call-sync`, `design-pipeline` and `work-board`, which run their modules once installed, and `work-board-diagnose`.
+- `plugins/pos/skills/`: `org-context`, `call-summary`, `writing-feedback`, `backlog-triage`, `rfp-narrative`, `brand-assets`, `new-project`, `meeting-asks`, and the maintenance skills `setup`, `doctor`, `add-module`, and `upgrade`, plus `call-sync`, `design-pipeline` and `work-board`, which run their modules once installed, and `figma-export` and `work-board-diagnose`, which work on an installed design pipeline and board.
 - `plugins/pos/hooks/`: the per-turn writing card, the write gate and lint, the message gate, the context nudge, and the session check for the local customer-data store. Each reads your repo through `CLAUDE_PROJECT_DIR` and stays silent when the file it needs is absent.
 - `plugins/pos/modules/`: optional additions a user installs on request. `call-sync` pulls Fathom or Gong transcripts into the local data store. `design-pipeline` takes a feature from a PRD to engineering-ready screens of your product, through a brief, three design passes, two independent reviews, and four owner gates. `work-board` puts a local page and a menu bar count on a Mac showing what each Claude desktop session is waiting on you for, grouped by project, process and deliverable. `modules/README.md` is the contract a module's `MODULE.md` follows.
 

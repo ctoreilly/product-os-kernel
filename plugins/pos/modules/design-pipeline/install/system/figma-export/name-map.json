@@ -1,0 +1,10 @@
+{
+  "status": "Empty slot. No rules yet, so every element lands as NO MATCH until you add rows. README.md says how to fill it.",
+  "rules": [],
+  "icons": {
+    "code": "Icon",
+    "figma_prefix": "ic_",
+    "alias": {},
+    "components": []
+  }
+}
