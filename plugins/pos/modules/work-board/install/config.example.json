@@ -1,0 +1,29 @@
+{
+  "_comment": [
+    "The layout of the work board's config.json. Your own copy lives at $POS_DATA/projects/work-board/config.json, never in this repo; install.sh writes it with your name and role.",
+    "name: what the board's rewrites call you. role: your job title as it would follow 'Sam is'.",
+    "about: optional, anything the rewrites should know about how you read, such as 'Sam doesn't read code.'",
+    "names: optional, the name you call a project, process or deliverable when its folder name reads badly. Keys are p:<Projects folder>, o:<Operations folder> or de:<Deliverables entry>.",
+    "dataFolders: optional, a folder under POS_DATA whose sessions belong to one of your projects or processes.",
+    "personalFolders: optional, folders outside this repo whose subfolders are projects of your own.",
+    "words: optional, words to capitalise in names the board makes from folder names, lowercase key first.",
+    "genericWords: optional, words too common to place an artifact by when they're all its title shares with a project, such as your company's name.",
+    "company: optional, the company you work at as the board's rewrites name it, such as 'Tallyfold, an inventory and ordering app for independent restaurants'. Without it, the rewrites use pos.config.json's company, if there is one.",
+    "Keys starting with an underscore are ignored."
+  ],
+  "name": "Sam",
+  "role": "a product designer",
+  "about": "",
+  "names": {
+    "p:suggested-pars": "Suggested pars"
+  },
+  "dataFolders": {
+    "projects/suggested-pars": "p:suggested-pars"
+  },
+  "personalFolders": ["~/Developer"],
+  "words": {
+    "waol": "WAOL"
+  },
+  "genericWords": ["tallyfold"],
+  "company": "Tallyfold, an inventory and ordering app for independent restaurants"
+}
