@@ -1,0 +1,14 @@
+/* The demo's own look: the intro panel, the button that reopens it, and the note shown in place of a link.
+   Every colour is one of the board's tokens from index.html. */
+.demo-intro { width: min(580px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 1px solid var(--control-edge); border-radius: 16px; background: var(--card); color: var(--text); box-shadow: 0 18px 48px var(--shadow); }
+.demo-intro::backdrop { background: rgba(0, 0, 0, .62); }
+.demo-intro-in { display: flex; flex-direction: column; gap: 12px; padding: 24px 26px 22px; }
+.demo-intro .demo-tag { align-self: flex-start; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--label); }
+.demo-intro h2 { font-size: 23px; line-height: 1.25; }
+.demo-intro p, .demo-intro li { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--text-2); }
+.demo-intro ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.demo-intro .small { font-size: 13px; }
+.demo-intro .btns { margin-top: 6px; }
+.demo-about { position: fixed; right: 18px; bottom: 18px; z-index: 20; box-shadow: 0 6px 18px var(--shadow); }
+.demo-note { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 31; width: max-content; max-width: min(560px, calc(100vw - 120px)); }
+@media (max-width: 700px) { .demo-about { right: 10px; bottom: 10px; } .demo-note { max-width: calc(100vw - 100px); } }
