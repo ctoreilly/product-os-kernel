@@ -221,9 +221,9 @@ Writes `modules` in `pos.config.json`, each chosen module's files and config key
 The installing is done by the `add-module` skill. It is invoked by the owner only, so read `${CLAUDE_PLUGIN_ROOT}/skills/add-module/SKILL.md` and follow it here rather than invoking it.
 
 1. Follow its "With no name" section to list the modules, with what each needs and which are installed.
-2. Recommend the ones that match step 6 (call-sync when the owner named a call recorder). Ask which to install.
+2. Recommend the ones that match step 6 (call-sync when the owner named a call recorder), and work-board for an owner on a Mac with the Claude desktop app, since it becomes where they start each day. Ask which to install.
 3. For each chosen module, follow its "With a name" section from step 1 to step 5. Credentials are stored by the owner, as in step 6.
-4. Where every need is met, run the module once over a short window and report the result against its "How to tell it worked" section.
+4. Where every need is met, run the module once over a short window and report the result against its "How to tell it worked" section. For work-board, the first run is `${CLAUDE_PLUGIN_ROOT}/skills/work-board/SKILL.md`, which asks before it adds the login jobs.
 
 Tell the owner that `/pos:add-module` lists and installs modules at any time after setup.
 

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- The work board's menu bar count, started at login. Quitting it from its drop-down keeps it off
+     until the next login; a crash restarts it. install.sh fills each __NAME__ with this person's paths. -->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>pos.workboard.menubar</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>__MENU_APP__/Contents/MacOS/WorkBoardMenu</string>
+	</array>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>POS_DATA</key>
+		<string>__POS_DATA__</string>
+	</dict>
+	<key>LimitLoadToSessionType</key>
+	<string>Aqua</string>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<dict>
+		<key>SuccessfulExit</key>
+		<false/>
+	</dict>
+	<key>StandardErrorPath</key>
+	<string>__LIVE__/menubar-launchd.log</string>
+</dict>
+</plist>
